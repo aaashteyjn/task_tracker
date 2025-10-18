@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Список задач</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Задачи</h1>
+
+    <form id="task-form" autocomplete="off" aria-label="Добавить задачу">
+      <label for="task-input" class="visually-hidden">Название задачи</label>
+      <input id="task-input" name="task" placeholder="Что нужно сделать?" />
+      <button type="submit">Добавить</button>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" class="visually-hidden">Список задач</h2>
+      <ul id="task-list" class="task-list"></ul>
+      <div class="meta">
+        <span id="counter" aria-live="polite"></span>
+        <button id="clear-completed" class="linklike" type="button">Очистить выполненные</button>
+      </div>
+    </section>
+  </main>
+
+  <template id="task-item-template">
+    <li class="task">
+      <label class="task__checkbox">
+        <input type="checkbox" />
+        <span class="checkmark" aria-hidden="true"></span>
+      </label>
+      <span class="task__title"></span>
+      <button class="task__delete" type="button" aria-label="Удалить задачу">×</button>
+    </li>
+  </template>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
